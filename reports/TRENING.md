@@ -31,7 +31,7 @@ Próg `unknown` (dobrany na val): 0,51. Odrzuca 5,4% obrazów testowych; na zaak
 
 ## Wnioski
 1. **Fine-tuning jest wyraźnie lepszy** od zamrożonego backbone'u (+0,165 macro-F1 na teście). Cechy z ImageNet nie wystarczają do rozróżnienia podobnych produktów (np. cytrusów), trzeba je dostosować.
-2. **Zamrożony backbone przeucza się od ok. 4. epoki:** strata train spada prawie do zera, strata val rośnie z 1,09 do 1,37. Uczy się tylko klasyfikator (~1,1 mln parametrów), który zapamiętuje zbiór treningowy.
+2. **Zamrożony backbone przeucza się od ok. 4. epoki:** strata train spada prawie do zera, strata val rośnie z 1,09 do 1,37. Uczy się tylko klasyfikator (~635 tys. parametrów), który zapamiętuje zbiór treningowy.
 3. **Fine-tuning też ma lukę train/val** (train loss 0,02 vs val loss ~0,7), ale strata val stabilizuje się po 6. epoce zamiast rosnąć.
 4. **Wynik jest bliski referencji** (0,846 vs 0,852 accuracy) przy modelu ok. 10× mniejszym (6 MB vs DenseNet-169 ~57 MB). Porównanie jest przybliżone: publikacja podaje 46 klas ogólnych, obecny zbiór ma 43.
 5. **Macro-F1 (0,779) jest niższe od accuracy (0,846)**, bo słabiej rozpoznawane są małe klasy, np. Red-Grapefruit F1 0,35, Lemon 0,41, Ginger 0,48. Najlepiej rozpoznawane są produkty w kartonach z wyraźnym nadrukiem (Juice, Soy-Milk, Soyghurt: F1 ≥ 0,99).
