@@ -1,6 +1,7 @@
 # Projekt AiPO – klasyfikacja produktów spożywczych (A9 Grocery Store)
 
 Projekt zaliczeniowy (kategoria A, klasyfikacja obrazów). Pełne wymagania: `docs/WYMAGANIA.md`.
+**Na początku sesji przeczytaj `docs/STAN_PRAC.md`** (co zrobione, co dalej). Aktualizuj go na koniec sesji.
 Pipeline: transfer learning → ONNX → INT8 → FastAPI w Dockerze.
 
 ## NAJWAŻNIEJSZA ZASADA
