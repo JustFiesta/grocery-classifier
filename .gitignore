@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# dane pobierane osobno (instrukcja w README)
+data/
+
+# lokalne ustawienia Claude
+.claude/settings.local.json
