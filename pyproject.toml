@@ -1,0 +1,32 @@
+[project]
+name = "grocery-classifier"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+# zależności potrzebne wszędzie (także później w API, bez PyTorch)
+dependencies = [
+    "numpy",
+    "pillow",
+]
+
+[dependency-groups]
+# trening i ewaluacja (PyTorch) – nie trafiają do obrazu Dockera
+train = [
+    "torch",
+    "torchvision",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+default-groups = ["train"]
+package = false
+
+# PyTorch z CUDA na Windows/Linux (bez karty NVIDIA działa na CPU); na macOS zwykły PyPI (brak CUDA)
+[tool.uv.sources]
+torch = { index = "pytorch-cuda", marker = "sys_platform != 'darwin'" }
+torchvision = { index = "pytorch-cuda", marker = "sys_platform != 'darwin'" }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

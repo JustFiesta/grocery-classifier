@@ -20,10 +20,15 @@ Dlatego kod ma być maksymalnie prosty. To NIE jest kod produkcyjny.
 
 ## Sposób pracy
 - Małe kroki: jeden etap / jeden plik naraz. Po każdym kroku krótko wyjaśnij, co robi kod.
-- Commit po każdym działającym kroku (historia commitów jest oceniana – nie jeden wielki commit).
+- **Claude NIE robi `git commit`/`push`/`amend`.** Commituje wyłącznie autor (inaczej Claude staje się contributorem).
+  Po każdym działającym kroku Claude proponuje komunikat commita – historia commitów jest oceniana.
 - Decyzje projektowe dopisuj do `DECISIONS.md` (data, decyzja, alternatywy, uzasadnienie, odnośnik).
 - Użycie AI dopisuj do `AI_USAGE.md`, w tym przypadki, gdy AI się pomyliło.
-- Trening odbywa się na Kaggle/Colab (GPU); wszystko inne lokalnie na CPU (Windows).
+- Środowisko: **uv** (`uv sync`, `uv run python src/xxx.py`). Zależności dodaje się `uv add` / `uv add --group train`.
+  Grupa `train` = PyTorch i reszta do treningu; nie trafia do Dockera. Lokalnie torch w wersji CPU.
+- **Robimy TYLKO to, czego wymagają `docs/WYMAGANIA.md`.** Żadnych dodatkowych instrukcji, funkcji, plików, opcji.
+  Jeśli coś nie wynika z wymagań – nie dodawaj; w razie wątpliwości zapytaj.
+- Skrypty uruchamia się z katalogu głównego repo (ścieżki względne, np. `data/`, `models/`).
 - API i Docker: **bez torch/torchvision** – preprocessing w NumPy + Pillow (`src/preprocess.py`).
 
 ## Planowana struktura (nie dodawaj nic ponad to bez pytania)
@@ -31,8 +36,8 @@ Dlatego kod ma być maksymalnie prosty. To NIE jest kod produkcyjny.
 src/preprocess.py   # wczytanie + resize + normalizacja (NumPy/Pillow) – wspólne dla API i testów
 src/data.py         # wczytanie list plików z oficjalnego podziału, Dataset dla PyTorch
 src/eda.py          # EDA: rozkład klas, przykłady, duplikaty
-src/train.py        # baseline + 2 strategie (frozen vs fine-tuning), zapis wag i log CSV
-src/evaluate.py     # metryki na teście, macierz pomyłek, próg 'unknown', 10 najgorszych przykładów
+src/train.py        # 2 strategie (frozen vs fine-tuning), zapis wag, log CSV, krzywe uczenia
+src/evaluate.py     # baseline, metryki na teście, macierz pomyłek, próg 'unknown', 10 najgorszych przykładów
 src/export_onnx.py  # eksport + onnx.checker + test zgodności PyTorch vs ONNX
 src/quantize.py     # INT8 static (kalibracja) + dynamic, metryki przed/po
 src/benchmark.py    # PyTorch vs ORT FP32 vs ORT INT8, batch 1/8, mediana/p95
